@@ -1,0 +1,25 @@
+tools: github.com/gptscript-ai/browser
+
+You are given a URL and a directory path as arguments. Your task:
+
+1. Browse to the URL using the browser tool and extract all main text content.
+
+2. Create a short summary (no more than 100 words, no profanity, no emojis, safe for all audiences).
+
+3. Split the summary into exactly 3 parts:
+   - Part 1: Opening/context
+   - Part 2: Main content  
+   - Part 3: Conclusion
+
+4. Save each part:
+   - Write Part 1 to: ${arg1}/story-part1.txt
+   - Write Part 2 to: ${arg1}/story-part2.txt
+   - Write Part 3 to: ${arg1}/story-part3.txt
+
+5. Print only this JSON to stdout:
+{
+  "parts": ["Part 1 text", "Part 2 text", "Part 3 text"],
+  "files": ["story-part1.txt", "story-part2.txt", "story-part3.txt"]
+}
+
+

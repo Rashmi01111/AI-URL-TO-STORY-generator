@@ -1,73 +1,82 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+🤖 AI Story Generator
 
-Currently, two official plugins are available:
+An AI-powered story generator that creates engaging and creative stories based on user input using an external AI API.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+🔗 API Integration
 
-## React Compiler
+This project uses an AI text generation API to generate stories.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+API URL:
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
+https://api.openai.com/v1/chat/completions
+📥 Request Format
+{
+  "model": "gpt-4o-mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a creative story writer."
     },
-  },
-])
-```
+    {
+      "role": "user",
+      "content": "Write a short story about a lost robot finding its way home."
+    }
+  ],
+  "temperature": 0.8
+}
+✍️ Prompt Design
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The quality of generated stories depends on the prompt. Here’s how prompts are structured:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+🔹 Basic Prompt
+Write a story about [topic].
+🔹 Advanced Prompt
+Write a [genre] story about [topic] in [tone] tone with a [type of ending].
+🔹 Example Prompts
+"Write a horror story about a haunted village."
+"Write a romantic story set in college with a happy ending."
+"Write a sci-fi story about time travel with a twist ending."
+⚙️ Features
+🧠 AI-generated creative stories
+🎭 Genre-based customization (horror, romance, sci-fi, etc.)
+🎯 Custom prompts support
+⚡ Fast API response
+🌐 Easy integration with frontend
+🔐 Authentication
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
+Add your API key in headers:
+
+Authorization: Bearer YOUR_API_KEY
+Content-Type: application/json
+💻 Example (Node.js)
+const axios = require("axios");
+
+async function generateStory(prompt) {
+  const response = await axios.post(
+    "https://api.openai.com/v1/chat/completions",
+    {
+      model: "gpt-4o-mini",
+      messages: [
+        { role: "system", content: "You are a creative story writer." },
+        { role: "user", content: prompt }
+      ],
+      temperature: 0.8
     },
-  },
-])
-```
+    {
+      headers: {
+        Authorization: `Bearer YOUR_API_KEY`,
+        "Content-Type": "application/json"
+      }
+    }
+  );
+
+  console.log(response.data.choices[0].message.content);
+}
+
+generateStory("Write a fantasy story about a dragon and a lost kingdom.");
+🚀 Future Improvements
+Voice-based story input 🎙️
+Multi-language support 🌍
+Story saving & sharing 📚
+AI image generation for stories 🖼️
